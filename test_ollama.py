@@ -1,11 +1,12 @@
-import ollama
 import asyncio
-async def run():
-    client = ollama.AsyncClient(host="http://localhost:11434")
+from ollama import AsyncClient
+
+async def main():
     try:
-        resp = await client.create(model='test-model', modelfile='FROM qwen2.5:7b-instruct\nADAPTER /adapters/eli5_simple.gguf\n')
+        client = AsyncClient(host="http://[::1]:11434")
+        resp = await client.chat(model="qwen2.5:7b-instruct", messages=[{"role": "user", "content": "hi"}])
         print("Success!")
     except Exception as e:
-        print("Error:", e)
+        print(f"Error: {type(e).__name__} - {e}")
 
-asyncio.run(run())
+asyncio.run(main())

@@ -25,7 +25,7 @@ RESULTS_DIR = PROJECT_ROOT / "results"
 TRACES_DIR = RESULTS_DIR / "traces"
 
 # Ollama
-OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://[::1]:11434")
 
 # Per-role models (Ollama tags).
 # Currently we default to Qwen for all roles, but using a different model

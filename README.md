@@ -44,16 +44,22 @@ flowchart TD
 ## Project Structure
 
 ```
-├── backend/                     # FastAPI backend (serves /chat and SSE traces)
-├── frontend/                    # React UI (chat interface, style selector, trace viewer)
+├── backend/                     # FastAPI backend (SSE streaming, PostgreSQL trace storage)
+├── frontend/                    # React 19 UI (real-time pipeline visualization via React Flow)
 ├── judge/                       # The 3-LLM core ML pipeline
 │   ├── run_pipeline.py          #   CLI entry point: --step {evaluate,demo}
-│   ├── config.py                #   Model configurations (Qwen default)
-│   └── agents/                  #   Knowledge, Style, Judge, Orchestrator
-├── style_bank/                  # Shared style definitions
-│   └── style_cards.jsonl        #   Style definitions with examples
-├── data/                        # FAISS indices and datasets
-└── docker-compose.yml           # Full-stack deployment
+│   ├── config.py                #   Model configs, thresholds, embedding settings
+│   ├── retrieve.py              #   FAISS StyleRetriever
+│   └── agents/                  #   Knowledge, Style, Judge, Orchestrator, schemas
+├── style_bank/                  # Style definitions
+│   ├── style_cards.jsonl        #   10 curated styles with instructions and examples
+│   └── adapters/                #   Trained LoRA adapters (gitignored, ~1.8 GB)
+├── data/                        # FAISS index and datasets (index files gitignored)
+├── results/                     # Pipeline outputs and traces (gitignored)
+├── train_lora.py                # QLoRA adapter training (Unsloth + PEFT)
+├── convert_adapters.py          # Convert LoRA → GGUF for Ollama
+├── generate_training_data.py    # Generate training examples via Gemini API
+└── docker-compose.yml           # Full-stack deployment (Ollama + PostgreSQL + backend + frontend)
 ```
 
 ## Setup & Installation
@@ -62,7 +68,7 @@ flowchart TD
 - Python 3.10+
 - Node.js 20+
 - Ollama
-- macOS with Apple Silicon (MPS) or a CUDA GPU
+- CUDA GPU (NVIDIA) for local inference; CPU inference is supported but slow
 
 ### Pull Models
 
@@ -123,8 +129,14 @@ The React frontend utilizes SSE (Server-Sent Events) to stream the orchestrator'
 
 ### 3. Docker (Optional)
 
-You can spin up the full stack (excluding your local Ollama daemon, which should be running on the host) using Docker Compose:
+Spins up the full stack — Ollama (with GPU passthrough), PostgreSQL, backend, and frontend — in one command. No local Ollama installation required.
 
 ```bash
 docker-compose up --build
 ```
+
+> **Note:** Requires the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) for GPU passthrough to the Ollama container. On first run, pull the required model inside the Ollama container: `docker exec -it <ollama_container> ollama pull qwen2.5:7b-instruct`
+
+## Roadmap
+
+- **Hybrid retrieval** — combine dense FAISS search with sparse BM25 reranking using reciprocal rank fusion for more robust style matching

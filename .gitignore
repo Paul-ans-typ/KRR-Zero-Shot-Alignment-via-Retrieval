@@ -225,3 +225,6 @@ TODO.md
 
 # macOS
 .DS_Store
+
+# Claude Code harness (local config, not project-specific)
+.claude/
