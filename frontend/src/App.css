@@ -1,0 +1,5 @@
+/* App-level overrides live here. Most styling is in index.css + Tailwind classes. */
+
+kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

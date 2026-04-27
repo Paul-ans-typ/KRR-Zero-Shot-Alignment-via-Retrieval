@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+python-multipart
+pydantic
+numpy
+faiss-cpu
+sentence-transformers
+ollama
+sse-starlette
+sqlalchemy
+asyncpg

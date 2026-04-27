@@ -1,0 +1,17 @@
+.git
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.db
+.DS_Store
+backend/venv
+frontend/node_modules
+frontend/dist
+node_modules
+results
+data
+style_bank
+llama.cpp
+unsloth_compiled_cache

@@ -1,0 +1,45 @@
+# ──────────────────────────────────────────────────────────────────────────
+# KRR-Zero-Shot-Alignment-via-Retrieval — project dependencies
+#
+# PyTorch with CUDA is installed from a separate index. The easiest path is:
+#
+#   python -m venv .venv
+#   .venv/Scripts/activate             # Windows (bash)
+#   source .venv/bin/activate          # Linux / macOS
+#   pip install --upgrade pip wheel setuptools
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r requirements.txt
+#
+# CUDA 12.1 wheels (cu121) work with the RTX 4090 and driver 535+. Use cu124
+# if you're on a newer driver and want the latest, or cu118 for older setups.
+# ──────────────────────────────────────────────────────────────────────────
+
+# Core ML — installed separately with CUDA index above, but pinned here so
+# pip notices version mismatches.
+torch>=2.3.0
+torchvision>=0.18.0
+torchaudio>=2.3.0
+
+# Transformers + adapter training
+transformers>=4.44.0
+peft>=0.12.0
+accelerate>=0.33.0
+datasets>=2.20.0
+bitsandbytes>=0.43.1         # 4-bit QLoRA; 0.43+ has proper Windows wheels
+safetensors>=0.4.0
+
+# Retrieval
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0
+
+# Data generation
+google-genai>=0.3.0           # Gemini API (generate_training_data.py)
+
+# 3-LLM pipeline (Ollama client)
+ollama>=0.3.0
+
+# Utilities
+tqdm
+numpy
+pandas
+scikit-learn
